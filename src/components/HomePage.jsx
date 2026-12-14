@@ -1,6 +1,7 @@
 "use client";
 import IslamicQuote from "./IslamicQuote";
 import { useState } from "react";
+import ClinicHours from "./ClinicHours";
 import { motion } from "framer-motion";
 import DoctorServices from "./DoctorServices";
 import {
@@ -296,7 +297,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
+      <ClinicHours />
       <section className={styles.aboutSection} id="about">
         <motion.div
           className={styles.aboutVisual}
