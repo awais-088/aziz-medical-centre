@@ -268,8 +268,21 @@ export default function HomePage() {
         </div>
       </section>
       <IslamicQuote />
+
       <section className={styles.infoStrip}>
-        <div className={styles.infoItem}>
+        {/* VISIT CLINIC */}
+        <a
+          href={directionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.infoItem}
+          style={{
+            textDecoration: "none",
+            color: "inherit",
+            cursor: "pointer",
+          }}
+          aria-label="Get directions to Aziz Medical Centre"
+        >
           <span>
             <MapPin />
           </span>
@@ -277,8 +290,19 @@ export default function HomePage() {
             <strong>Visit Our Centre</strong>
             <small>Baghbanpura, Lahore</small>
           </div>
-        </div>
-        <div className={styles.infoItem}>
+        </a>
+
+        {/* CALL CLINIC */}
+        <a
+          href={`tel:${clinic.phone}`}
+          className={styles.infoItem}
+          style={{
+            textDecoration: "none",
+            color: "inherit",
+            cursor: "pointer",
+          }}
+          aria-label="Call Aziz Medical Centre"
+        >
           <span>
             <Phone />
           </span>
@@ -286,8 +310,19 @@ export default function HomePage() {
             <strong>Call Our Centre</strong>
             <small>{clinic.phone}</small>
           </div>
-        </div>
-        <div className={styles.infoItem}>
+        </a>
+
+        {/* APPOINTMENT */}
+        <a
+          href="#appointment"
+          className={styles.infoItem}
+          style={{
+            textDecoration: "none",
+            color: "inherit",
+            cursor: "pointer",
+          }}
+          aria-label="Request an appointment"
+        >
           <span>
             <CalendarDays />
           </span>
@@ -295,8 +330,9 @@ export default function HomePage() {
             <strong>Appointment Requests</strong>
             <small>Contact us to arrange your visit</small>
           </div>
-        </div>
+        </a>
       </section>
+
       <ClinicHours />
       <section className={styles.aboutSection} id="about">
         <motion.div
@@ -471,11 +507,14 @@ export default function HomePage() {
       </footer>
 
       <a
-        href={`https://wa.me/${clinic.whatsapp}`}
+        href={`https://wa.me/${clinic.whatsapp}?text=${encodeURIComponent(
+          "Assalam-o-Alaikum! I visited your website and would like to know more about Aziz Medical and Diagnostic Centre and its services.",
+        )}`}
         target="_blank"
-        rel="noreferrer"
+        rel="noopener noreferrer"
         className={styles.whatsappFloat}
-        aria-label="Contact on WhatsApp"
+        aria-label="Chat with Aziz Medical Centre on WhatsApp"
+        title="Chat with us on WhatsApp"
       >
         <MessageCircle size={24} />
       </a>
