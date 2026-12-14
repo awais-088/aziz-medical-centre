@@ -21,43 +21,57 @@ const doctors = [
     name: "Dr. Saeed Ahmad Saeed",
     role: "Ultrasound Specialist",
     roleUrdu: "الٹراساؤنڈ اسپیشلسٹ",
+    qualifications: "MBBS, FTIDU (Tokyo), FRSS (Singapore)",
+    qualificationsUrdu:
+      "ایم بی بی ایس، ایف ٹی آئی ڈی یو (ٹوکیو)، ایف آر ایس ایس (سنگاپور)",
     initials: "SS",
-    description: "Providing ultrasound and diagnostic services at the centre.",
-    descriptionUrdu: "مرکز میں الٹراساؤنڈ اور تشخیصی خدمات فراہم کرتے ہیں۔",
+    description:
+      "Ultrasound and diagnostic specialist providing medical imaging services.",
+    descriptionUrdu: "الٹراساؤنڈ اور تشخیصی امیجنگ کے ماہر۔",
     confirmed: true,
   },
   {
-    name: "Dr. Sheiza Saeed",
+    name: "Dr. Sheiza Ahmad",
     role: "Skin Specialist",
     roleUrdu: "ماہرِ امراضِ جلد",
-    initials: "SH",
+    qualifications: "MBBS, RMP, KSMC (Punjab), C-DERMA",
+    qualificationsUrdu:
+      "ایم بی بی ایس، آر ایم پی، کے ایس ایم سی (پنجاب)، سی ڈرما",
+    initials: "SA",
     description:
-      "Skin-related consultation and care. Contact the clinic for service details.",
-    descriptionUrdu:
-      "جلد سے متعلق مشورے اور نگہداشت۔ خدمات کی تفصیل کے لیے کلینک سے رابطہ کریں۔",
+      "Skin specialist providing consultation and care for skin-related conditions.",
+    descriptionUrdu: "جلد کے امراض اور جلد کی نگہداشت کی ماہر۔",
     confirmed: true,
   },
   {
     name: "Dr. Kyarish Saeed",
-    role: "Gynaecologist",
-    roleUrdu: "ماہرِ امراضِ نسواں",
+    role: "Consultant Gynaecologist",
+    roleUrdu: "کنسلٹنٹ گائناکالوجسٹ",
+    qualifications: "BSc, MBBS, MCPS, MPH, RMP",
+    qualificationsUrdu:
+      "بی ایس سی، ایم بی بی ایس، ایم سی پی ایس، ایم پی ایچ، آر ایم پی",
+    additionalSpecialty: "Cosmetic Gynaecology & Ultrasound Specialist",
+    additionalSpecialtyUrdu: "کاسمیٹک گائناکالوجی اور الٹراساؤنڈ اسپیشلسٹ",
     initials: "KS",
     description:
-      "Gynaecology services. Contact the clinic to confirm consultation availability.",
+      "Consultant gynaecologist with additional specialties in cosmetic gynaecology and ultrasound.",
     descriptionUrdu:
-      "امراضِ نسواں سے متعلق خدمات۔ وقت اور دستیابی کے لیے کلینک سے رابطہ کریں۔",
+      "کنسلٹنٹ گائناکالوجسٹ، کاسمیٹک گائناکالوجی اور الٹراساؤنڈ کی ماہر۔",
     confirmed: true,
   },
   {
     name: "Dr. Zeeshan Saeed",
-    role: "Doctor",
-    roleUrdu: "معالج",
+    role: "Radiologist & Ultrasound Specialist",
+    roleUrdu: "ماہرِ ریڈیالوجی و الٹراساؤنڈ اسپیشلسٹ",
+    qualifications: "MBBS, MCPS (Radiology), DMRD",
+    qualificationsUrdu:
+      "ایم بی بی ایس، ایم سی پی ایس (ریڈیالوجی)، ڈی ایم آر ڈی",
     initials: "ZS",
     description:
-      "Contact the clinic for information about consultation and availability.",
+      "Radiologist and ultrasound specialist providing diagnostic imaging services.",
     descriptionUrdu:
-      "مشاورت اور دستیابی کی معلومات کے لیے کلینک سے رابطہ کریں۔",
-    confirmed: false,
+      "ریڈیالوجی اور الٹراساؤنڈ کے ماہر، تشخیصی امیجنگ کی خدمات فراہم کرتے ہیں۔",
+    confirmed: true,
   },
 ];
 
@@ -176,6 +190,22 @@ export default function DoctorServices({ onSelectDoctor }) {
                 <p className={styles.urduRole} lang="ur" dir="rtl">
                   {doctor.roleUrdu}
                 </p>
+                <div className={styles.qualificationBox}>
+                  <span>QUALIFICATIONS</span>
+                  <p>{doctor.qualifications}</p>
+                  <p className={styles.qualificationUrdu} lang="ur" dir="rtl">
+                    {doctor.qualificationsUrdu}
+                  </p>
+                </div>
+
+                {doctor.additionalSpecialty && (
+                  <div className={styles.additionalSpecialty}>
+                    <strong>{doctor.additionalSpecialty}</strong>
+                    <p lang="ur" dir="rtl">
+                      {doctor.additionalSpecialtyUrdu}
+                    </p>
+                  </div>
+                )}
                 <p className={styles.doctorDescription}>{doctor.description}</p>
                 <p className={styles.urduDescription} lang="ur" dir="rtl">
                   {doctor.descriptionUrdu}

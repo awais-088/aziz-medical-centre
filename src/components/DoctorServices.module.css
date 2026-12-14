@@ -298,3 +298,59 @@
     font-size: 32px;
   }
 }
+/* DOCTOR QUALIFICATIONS */
+
+.qualificationBox {
+  margin-top: 15px;
+  padding: 12px;
+  border-left: 3px solid #168fc1;
+  border-radius: 8px;
+  background: #eff8fb;
+}
+
+.qualificationBox > span {
+  display: block;
+  margin-bottom: 7px;
+  color: #168fc1;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.3px;
+}
+
+.qualificationBox > p {
+  color: #174b69;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.8;
+}
+
+.qualificationBox .qualificationUrdu {
+  margin-top: 6px;
+  color: #456478;
+  font-family: "Noto Naskh Arabic", serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 2;
+}
+
+.additionalSpecialty {
+  margin-top: 12px;
+  padding: 11px;
+  border: 1px solid #bdebf0;
+  border-radius: 9px;
+  background: #f2fcfd;
+}
+
+.additionalSpecialty strong {
+  color: #087d9b;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.additionalSpecialty p {
+  margin-top: 5px;
+  color: #34576c;
+  font-family: "Noto Naskh Arabic", serif;
+  font-size: 15px;
+  line-height: 1.9;
+}
