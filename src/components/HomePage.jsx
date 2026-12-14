@@ -1,5 +1,5 @@
 "use client";
-
+import IslamicQuote from "./IslamicQuote";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -264,7 +264,7 @@ export default function HomePage() {
           <span>HEALTHCARE · DIAGNOSTICS · CARE</span>
         </div>
       </section>
-
+      <IslamicQuote />
       <section className={styles.infoStrip}>
         <div className={styles.infoItem}>
           <span>

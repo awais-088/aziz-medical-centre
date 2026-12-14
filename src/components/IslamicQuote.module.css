@@ -1,0 +1,133 @@
+.quoteSection {
+  position: relative;
+  overflow: hidden;
+  padding: 78px 6%;
+  color: #ffffff;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(39, 164, 194, 0.2),
+      transparent 48%
+    ),
+    linear-gradient(120deg, #082945, #0c4263);
+  text-align: center;
+}
+
+.quotePattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.1;
+  background-image: radial-gradient(circle, #9deaf2 1px, transparent 1.5px);
+  background-size: 30px 30px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 25%,
+    black 75%,
+    transparent
+  );
+}
+
+.quoteContent {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 950px;
+  margin: auto;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #66dce8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ornament {
+  margin: 23px 0 15px;
+  color: #69dce8;
+  font-size: 29px;
+}
+
+.arabic {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Amiri", "Noto Naskh Arabic", serif;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700;
+  line-height: 1.9;
+}
+
+.divider {
+  max-width: 150px;
+  margin: 22px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.divider > span:first-child,
+.divider > span:last-child {
+  height: 1px;
+  flex: 1;
+  background: rgba(106, 221, 234, 0.5);
+}
+
+.dividerDiamond {
+  color: #67dce9;
+  font-size: 13px;
+}
+
+.urdu {
+  margin: 0 auto;
+  color: #e3f6fa;
+  font-family: "Noto Naskh Arabic", "Amiri", serif;
+  font-size: clamp(21px, 3vw, 29px);
+  font-weight: 600;
+  line-height: 2;
+}
+
+.reference {
+  display: block;
+  margin-top: 20px;
+  color: #83bdcf;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+@media (max-width: 600px) {
+  .quoteSection {
+    padding: 58px 6%;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  .ornament {
+    margin: 17px 0 10px;
+  }
+
+  .arabic {
+    font-size: 35px;
+    line-height: 2;
+  }
+
+  .urdu {
+    font-size: 22px;
+    line-height: 2.1;
+  }
+
+  .reference {
+    font-size: 9px;
+    letter-spacing: 1.1px;
+  }
+}
