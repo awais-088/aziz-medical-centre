@@ -53,10 +53,7 @@ const doctors = [
     additionalSpecialty: "Cosmetic Gynaecology & Ultrasound Specialist",
     additionalSpecialtyUrdu: "کاسمیٹک گائناکالوجی اور الٹراساؤنڈ اسپیشلسٹ",
     initials: "KS",
-    description:
-      "Consultant gynaecologist with additional specialties in cosmetic gynaecology and ultrasound.",
-    descriptionUrdu:
-      "کنسلٹنٹ گائناکالوجسٹ، کاسمیٹک گائناکالوجی اور الٹراساؤنڈ کی ماہر۔",
+
     confirmed: true,
   },
   {
