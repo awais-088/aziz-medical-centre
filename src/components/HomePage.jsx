@@ -2,6 +2,7 @@
 import IslamicQuote from "./IslamicQuote";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import DoctorServices from "./DoctorServices";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -31,6 +32,7 @@ const clinic = {
   address: "Daras Road, 20 Hassan Park, Baghbanpura, Lahore, 54000, Pakistan",
   phone: "03334343088",
   landline: "04236812664",
+  whatsapp: "923334343088",
 };
 
 const doctors = [
@@ -124,7 +126,7 @@ export default function HomePage() {
       "Please contact me regarding appointment availability.",
     ].join("\n");
 
-    const whatsappUrl = `https://wa.me/${clinic.phone}?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/${clinic.whatsapp}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   }
 
@@ -337,95 +339,14 @@ export default function HomePage() {
         </motion.div>
       </section>
 
-      <section className={styles.doctorsSection} id="doctors">
-        <div className={styles.sectionHeading}>
-          <span className={styles.sectionEyebrow}>OUR MEDICAL TEAM</span>
-          <h2>Meet the doctors</h2>
-          <p>
-            Get to know the doctors associated with Aziz Medical and Diagnostic
-            Centre.
-          </p>
-        </div>
-
-        <div className={styles.doctorGrid}>
-          {doctors.map((doctor, index) => (
-            <motion.article
-              key={doctor.name}
-              className={styles.doctorCard}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ y: -7 }}
-            >
-              <div className={styles.doctorAvatar}>
-                <span>{doctor.initials}</span>
-                <div className={styles.avatarOrbit} />
-              </div>
-              <div className={styles.doctorDetails}>
-                <span className={styles.doctorLabel}>
-                  {doctor.featured ? "DIAGNOSTIC SERVICES" : "MEDICAL TEAM"}
-                </span>
-                <h3>{doctor.name}</h3>
-                <p>{doctor.role}</p>
-                <button
-                  type="button"
-                  className={styles.doctorButton}
-                  onClick={() => {
-                    setSelectedDoctor(doctor.name);
-                    document.getElementById("appointment")?.scrollIntoView({
-                      behavior: "smooth",
-                    });
-                  }}
-                >
-                  Request appointment <ArrowUpRight size={16} />
-                </button>
-              </div>
-            </motion.article>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.servicesSection} id="services">
-        <div className={styles.sectionHeading}>
-          <span className={styles.sectionEyebrow}>WHAT WE OFFER</span>
-          <h2>Our medical services</h2>
-          <p>
-            Explore the diagnostic and healthcare services listed for our
-            centre.
-          </p>
-        </div>
-
-        <div className={styles.serviceGrid}>
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            return (
-              <motion.article
-                className={styles.serviceCard}
-                key={service.name}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.06 }}
-                whileHover={{ y: -6 }}
-              >
-                <span className={styles.serviceIcon}>
-                  <Icon size={25} />
-                </span>
-                <h3>{service.name}</h3>
-                <p>{service.description}</p>
-                <span className={styles.serviceArrow}>
-                  <ArrowUpRight size={18} />
-                </span>
-              </motion.article>
-            );
-          })}
-        </div>
-        <p className={styles.disclaimer}>
-          Please contact the centre to confirm service availability and
-          appointment requirements.
-        </p>
-      </section>
+      <DoctorServices
+        onSelectDoctor={(doctorName) => {
+          setSelectedDoctor(doctorName);
+          document.getElementById("appointment")?.scrollIntoView({
+            behavior: "smooth",
+          });
+        }}
+      />
 
       <section className={styles.appointmentSection} id="appointment">
         <div className={styles.appointmentIntro}>
@@ -549,7 +470,7 @@ export default function HomePage() {
       </footer>
 
       <a
-        href={`https://wa.me/${clinic.phone}`}
+        href={`https://wa.me/${clinic.whatsapp}`}
         target="_blank"
         rel="noreferrer"
         className={styles.whatsappFloat}
